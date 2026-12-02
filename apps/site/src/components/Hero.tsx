@@ -1,90 +1,89 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { STUDIO } from "@/content/studio";
 import { whatsappLink } from "@/lib/site";
 
-type Poster = { src: string; brand: string; category: string };
+/** The three reels of the screening wall: real campaign films from the studio. */
+const WALL = ["vantor", "lumiere-noire", "hyperforge"] as const;
 
-/** One frame of the drifting strip: a real campaign poster from the studio, no invented numbers. */
-function Frame({ src, brand, category, tall }: Poster & { tall?: boolean }) {
+function Screen({ slug, name, category, play, className, style }: { slug: string; name: string; category: string; play: boolean; className?: string; style?: React.CSSProperties }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (play) v.play().catch(() => {});
+    else v.pause();
+  }, [play]);
   return (
-    <figure className={`frame w-full ${tall ? "" : "scale-[0.96]"}`}>
-      <img src={src} alt="" width={450} height={800} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
-      <span className="frame-perfs" style={{ insetInlineStart: 6 }} aria-hidden="true" />
-      <span className="frame-perfs" style={{ insetInlineEnd: 6 }} aria-hidden="true" />
-      <figcaption className="absolute inset-x-5 bottom-5 text-white">
-        <span className="block text-[15px] font-semibold leading-tight" translate="no">{brand}</span>
-        <span className="block text-[12.5px] opacity-80">{category}</span>
+    <figure className={`wall-screen ${className ?? ""}`} style={style}>
+      <img src={`/studio/${slug}/r15.jpg`} alt="" width={720} height={1280} decoding="async" />
+      {play && <video ref={ref} src={`/studio/${slug}/r15.mp4`} poster={`/studio/${slug}/r15.jpg`} muted loop playsInline autoPlay preload="auto" aria-hidden="true" />}
+      <figcaption>
+        <b translate="no">{name}</b>
+        <span>{category}</span>
       </figcaption>
     </figure>
   );
 }
 
 export function Hero({ t, locale }: { t: Dict["hero"]; locale: Locale }) {
-  // posters of the studio's campaign films and reels: real work, light to load
-  const posters: Poster[] = STUDIO.flatMap((b) =>
-    ["film", "r15", "r30"].map((id) => ({ src: `/studio/${b.slug}/${id}.jpg`, brand: b.name, category: b.category[locale] })),
-  );
-  const colA = posters.filter((_, i) => i % 2 === 0);
-  const colB = posters.filter((_, i) => i % 2 === 1);
+  const brands = WALL.map((s) => STUDIO.find((b) => b.slug === s)!);
+  const stage = useRef<HTMLDivElement>(null);
+  const [play, setPlay] = useState(false);
+
+  // play the reels unless the visitor saves data or prefers less motion
+  useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    if (!reduce && !saveData) setPlay(true);
+  }, []);
+
+  // as the page scrolls, the side screens fan outward
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
+        el.style.setProperty("--fan", p.toFixed(3));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
-    <section className="relative overflow-hidden">
-      {/* soft lime glow behind the headline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 start-[-10%] h-[520px] w-[520px] rounded-full opacity-30 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }}
-      />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-6 items-center pt-16 pb-10 lg:pt-24 lg:pb-20">
-        <div className="lg:col-span-7">
-          <p className="eyebrow rise">{t.kicker}</p>
-          <h1 className="display mt-5 text-[clamp(2.5rem,6.2vw,5.5rem)] text-snow rise rise-2">
+    <section className="hero-cinema">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center pt-14 pb-16 lg:pt-20 lg:pb-24 min-h-[calc(100svh-4rem)]">
+        <div className="lg:col-span-6 relative z-10">
+          <p className="hero-kicker rise">{t.kicker}</p>
+          <h1 className="display mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] text-white rise rise-2">
             {t.title.map((line, i) => (
-              <span key={i} className="block">
-                {line}
-              </span>
+              <span key={i} className="block">{line}</span>
             ))}
           </h1>
-          <p className="display mt-4 text-[clamp(1.5rem,3.2vw,2.75rem)] text-lime-ink rise rise-2">{t.tagline}</p>
-          <p className="mt-7 max-w-[36rem] text-[1.0625rem] leading-relaxed text-mist rise rise-3">
-            {t.text}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3 rise rise-3">
-            <a href={whatsappLink("Salam, OROM UGG — ")} className="btn btn-primary">
-              {t.primary}
-            </a>
-            <a href="#portfolio" className="btn btn-outline">
-              {t.secondary}
-            </a>
+          <p className="display mt-5 text-[clamp(1.5rem,3vw,2.6rem)] text-[#D1FE17] rise rise-2">{t.tagline}</p>
+          <p className="mt-7 max-w-[34rem] text-[1.05rem] leading-relaxed text-white/70 rise rise-3">{t.text}</p>
+          <div className="mt-10 flex flex-wrap gap-3 rise rise-3">
+            <a href={whatsappLink("Salam, OROM UGG — ")} className="btn btn-primary">{t.primary}</a>
+            <a href="#portfolio" className="btn hero-ghost">{t.secondary}</a>
           </div>
         </div>
 
-        <div
-          className="lg:col-span-5 relative h-[420px] sm:h-[520px] lg:h-[640px] rise rise-2"
-          style={{
-            maskImage: "linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%)",
-          }}
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 grid grid-cols-2 gap-4 px-2">
-            <div className="overflow-hidden">
-              <div className="strip-drift flex flex-col gap-4">
-                {[...colA, ...colA].map((r, i) => (
-                  <Frame key={i} {...r} tall />
-                ))}
-              </div>
-            </div>
-            <div className="overflow-hidden pt-16">
-              <div className="strip-drift-slow flex flex-col gap-4">
-                {[...colB, ...colB].map((r, i) => (
-                  <Frame key={i} {...r} />
-                ))}
-              </div>
-            </div>
-          </div>
+        <div ref={stage} className="lg:col-span-6 wall rise rise-2" aria-hidden="true">
+          <Screen slug={brands[0].slug} name={brands[0].name} category={brands[0].category[locale]} play={play} className="wall-side wall-a" />
+          <Screen slug={brands[1].slug} name={brands[1].name} category={brands[1].category[locale]} play={play} className="wall-main" />
+          <Screen slug={brands[2].slug} name={brands[2].name} category={brands[2].category[locale]} play={play} className="wall-side wall-b" />
         </div>
       </div>
     </section>
