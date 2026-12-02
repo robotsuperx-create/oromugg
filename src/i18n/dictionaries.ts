@@ -15,7 +15,20 @@ export type Pkg = {
 
 export type Dict = {
   meta: { title: string; description: string };
-  nav: { services: string; tech: string; creators: string; packages: string; work: string; contact: string; cta: string; theme: string };
+  nav: { services: string; tech: string; portfolio: string; studio: string; creators: string; packages: string; work: string; contact: string; cta: string; theme: string };
+  portfolio: {
+    heading: string;
+    intro: string;
+    note: string;
+    filters: { all: string; web: string; app: string; saas: string };
+    kinds: { web: string; app: string; saas: string };
+    view: string;
+    likeThis: string;
+    hint: string;
+    showAll: string;
+    prev: string;
+    next: string;
+  };
   hero: {
     kicker: string;
     title: string[];
@@ -81,7 +94,7 @@ const ar: Dict = {
     description:
       "تصوير سينمائي، شبكة مبدعين محليين، إعلانات ممولة، ومواقع ومتاجر وتطبيقات. نحوّل محلّك أو مشروعك إلى علامة يعرفها الناس في وجدة والجهة الشرقية.",
   },
-  nav: { services: "الخدمات", tech: "المواقع والتقنية", creators: "المبدعون", packages: "الباقات", work: "أعمالنا", contact: "تواصل", cta: "اطلب عرضاً", theme: "تبديل الوضع النهاري/الليلي" },
+  nav: { services: "الخدمات", tech: "المواقع والتقنية", portfolio: "نماذج أعمالنا", studio: "الاستوديو", creators: "المبدعون", packages: "الباقات", work: "أعمالنا", contact: "تواصل", cta: "اطلب عرضاً", theme: "تبديل الوضع النهاري/الليلي" },
   hero: {
     kicker: "وكالة إنتاج وتسويق رقمي وتقنية — وجدة والجهة الشرقية",
     title: ["دورنا التحليق بعملك", "للمستوى الأعلى"],
@@ -143,6 +156,19 @@ const ar: Dict = {
     ],
     proof: "هذا الموقع بُني بنفس الأدوات التي نبني بها مواقع عملائنا: Next.js وSupabase وVercel. أربع لغات، نموذج متصل بقاعدة بيانات، وسرعة كاملة على الهاتف.",
     cta: "ناقش مشروعك التقني",
+  },
+  portfolio: {
+    heading: "نماذج من أعمالنا",
+    intro: "21 موقعاً إلكترونياً، 6 تطبيقات هاتف، و3 أنظمة SaaS بنيناها بأنفسنا. اختر النموذج الأقرب لمشروعك ونبني لك مثله بهويتك.",
+    note: "هذه نماذج مفاهيمية ببيانات تجريبية، أما أعمال عملائنا فمحمية باتفاقيات سرية.",
+    filters: { all: "الكل", web: "مواقع", app: "تطبيقات", saas: "أنظمة SaaS" },
+    kinds: { web: "موقع", app: "تطبيق", saas: "نظام SaaS" },
+    view: "شاهد النموذج",
+    likeThis: "أريد مثله",
+    hint: "تدور وحدها، اسحبها لتديرها، واضغط على الشاشة الأمامية لفتح النموذج",
+    showAll: "عرض كل النماذج",
+    prev: "السابق",
+    next: "التالي",
   },
   creators: {
     heading: "اختر الوجه الذي يناسب جمهورك",
@@ -314,7 +340,7 @@ const ary: Dict = {
     description:
       "تصوير سينمائي، شبكة ديال المبدعين المحليين، إعلانات ممولة، ومواقع ومتاجر وتطبيقات. كنحوّلو محلك ولا مشروعك لعلامة كيعرفوها الناس فوجدة والجهة الشرقية.",
   },
-  nav: { services: "الخدمات", tech: "المواقع والتقنية", creators: "المبدعين", packages: "العروض", work: "النتائج", contact: "تواصل معانا", cta: "طلب عرض", theme: "بدّل بين النهار والليل" },
+  nav: { services: "الخدمات", tech: "المواقع والتقنية", portfolio: "نماذج الخدمة", studio: "الستوديو", creators: "المبدعين", packages: "العروض", work: "النتائج", contact: "تواصل معانا", cta: "طلب عرض", theme: "بدّل بين النهار والليل" },
   hero: {
     kicker: "وكالة ديال الإنتاج والتسويق الرقمي والتقنية — وجدة والجهة الشرقية",
     title: ["دورنا نطلّعو بخدمتك", "لمستوى أعلى"],
@@ -376,6 +402,19 @@ const ary: Dict = {
     ],
     proof: "هاد الموقع مبني بنفس الأدوات اللي كنبنيو بيها مواقع الكليان ديالنا: Next.js وSupabase وVercel. ربع لغات، فورم مربوط بقاعدة البيانات، وسرعة كاملة فالتيليفون.",
     cta: "هضر معانا على المشروع التقني ديالك",
+  },
+  portfolio: {
+    heading: "نماذج من الخدمة ديالنا",
+    intro: "21 موقع إلكتروني، 6 تطبيقات ديال التيليفون، و3 أنظمة SaaS بنيناهم حنا. ختار النموذج اللي قريب للمشروع ديالك ونبنيو ليك بحالو بالهوية ديالك.",
+    note: "هادو نماذج تجريبية بمعلومات ماشي حقيقية، أما خدمة الكليان ديالنا فمحمية باتفاقيات ديال السرية.",
+    filters: { all: "كلشي", web: "مواقع", app: "تطبيقات", saas: "أنظمة SaaS" },
+    kinds: { web: "موقع", app: "تطبيق", saas: "نظام SaaS" },
+    view: "شوف النموذج",
+    likeThis: "بغيت بحالو",
+    hint: "كتدور بوحدها، جرّها باش تدوّرها، وكليكي على الشاشة اللي قدامك باش تحل النموذج",
+    showAll: "شوف كاع النماذج",
+    prev: "اللي قبل",
+    next: "اللي من بعد",
   },
   creators: {
     heading: "ختار الوجه اللي كيناسب الجمهور ديالك",
@@ -547,7 +586,7 @@ const fr: Dict = {
     description:
       "Vidéo cinématographique, réseau de créateurs locaux, publicité payante, sites, boutiques et applications. Nous transformons votre commerce en marque connue à Oujda et dans l'Oriental.",
   },
-  nav: { services: "Services", tech: "Sites & tech", creators: "Créateurs", packages: "Offres", work: "Réalisations", contact: "Contact", cta: "Demander un devis", theme: "Basculer jour / nuit" },
+  nav: { services: "Services", tech: "Sites & tech", portfolio: "Réalisations", studio: "Studio", creators: "Créateurs", packages: "Offres", work: "Réalisations", contact: "Contact", cta: "Demander un devis", theme: "Basculer jour / nuit" },
   hero: {
     kicker: "Agence de production, marketing digital & tech — Oujda et l'Oriental",
     title: ["Notre rôle : faire décoller", "votre business"],
@@ -609,6 +648,19 @@ const fr: Dict = {
     ],
     proof: "Ce site est construit avec les mêmes outils que ceux de nos clients : Next.js, Supabase, Vercel. Quatre langues, un formulaire relié à une base de données, et une vitesse totale sur mobile.",
     cta: "Parler de votre projet tech",
+  },
+  portfolio: {
+    heading: "Exemples de nos réalisations",
+    intro: "21 sites web, 6 applications mobiles et 3 logiciels SaaS que nous avons construits. Choisissez l'exemple le plus proche de votre projet : nous construisons le vôtre à votre image.",
+    note: "Ce sont des projets concept avec des données fictives ; les travaux de nos clients restent confidentiels.",
+    filters: { all: "Tout", web: "Sites", app: "Applications", saas: "SaaS" },
+    kinds: { web: "Site", app: "Application", saas: "SaaS" },
+    view: "Voir l'exemple",
+    likeThis: "Je veux le même",
+    hint: "Elle tourne toute seule : faites-la glisser, cliquez sur l'écran de face pour ouvrir l'exemple",
+    showAll: "Voir tous les exemples",
+    prev: "Précédent",
+    next: "Suivant",
   },
   creators: {
     heading: "Choisissez le visage qui parle à votre public",
@@ -714,7 +766,7 @@ const en: Dict = {
     description:
       "Cinematic video, a network of local creators, paid ads, websites, stores and apps. We turn your shop or project into a brand people know in Oujda and the Oriental region.",
   },
-  nav: { services: "Services", tech: "Web & tech", creators: "Creators", packages: "Packages", work: "Work", contact: "Contact", cta: "Get a quote", theme: "Toggle day / night" },
+  nav: { services: "Services", tech: "Web & tech", portfolio: "Showcase", studio: "Studio", creators: "Creators", packages: "Packages", work: "Work", contact: "Contact", cta: "Get a quote", theme: "Toggle day / night" },
   hero: {
     kicker: "Production, digital marketing & tech agency — Oujda and the Oriental",
     title: ["Our role: taking your business", "to the next level"],
@@ -760,6 +812,19 @@ const en: Dict = {
     ],
     proof: "This site is built with the same tools we use for clients: Next.js, Supabase, Vercel. Four languages, a form wired to a database, and full speed on mobile.",
     cta: "Talk about your tech project",
+  },
+  portfolio: {
+    heading: "Examples of what we build",
+    intro: "21 websites, 6 mobile apps and 3 SaaS products we built ourselves. Pick the one closest to your project and we'll build yours in your brand.",
+    note: "These are concept projects with sample data; client work stays under NDA.",
+    filters: { all: "All", web: "Websites", app: "Apps", saas: "SaaS" },
+    kinds: { web: "Website", app: "App", saas: "SaaS" },
+    view: "View example",
+    likeThis: "I want one like it",
+    hint: "It turns by itself: drag to spin it, click the front screen to open the example",
+    showAll: "Show all examples",
+    prev: "Previous",
+    next: "Next",
   },
   creators: {
     heading: "Pick the face that speaks to your audience",
