@@ -28,6 +28,7 @@ export function Portfolio({ t, locale }: { t: Dict["portfolio"]; locale: Locale 
           <h2 className="display text-4xl sm:text-5xl text-snow">{t.heading}</h2>
           <p className="mt-5 text-mist leading-relaxed">{t.intro}</p>
           <p className="mt-3 text-sm text-dim">{t.note}</p>
+          <p className="mt-3 text-[15px] text-pistachio leading-relaxed">{t.built}</p>
         </div>
 
         <RingShowcase items={PORTFOLIO} locale={locale} t={t} highlight={highlight} />

@@ -12,12 +12,9 @@ export function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }) {
   const [open, setOpen] = useState(false);
   const links = [
     ["#services", t.services],
-    ["#tech", t.tech],
     ["#portfolio", t.portfolio],
     ["#studio", t.studio],
-    ["#creators", t.creators],
     ["#packages", t.packages],
-    ["#work", t.work],
     ["#contact", t.contact],
   ] as const;
 

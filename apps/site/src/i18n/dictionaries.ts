@@ -15,7 +15,8 @@ export type Pkg = {
 
 export type Dict = {
   meta: { title: string; description: string };
-  nav: { services: string; tech: string; portfolio: string; studio: string; creators: string; packages: string; work: string; contact: string; cta: string; theme: string };
+  nav: { services: string; portfolio: string; studio: string; packages: string; contact: string; cta: string; theme: string };
+  studioTabs: { campaigns: string; creators: string };
   portfolio: {
     heading: string;
     intro: string;
@@ -24,6 +25,7 @@ export type Dict = {
     kinds: { web: string; app: string; saas: string };
     view: string;
     likeThis: string;
+    built: string;
     hint: string;
     showAll: string;
     prev: string;
@@ -36,7 +38,6 @@ export type Dict = {
     text: string;
     primary: string;
     secondary: string;
-    reels: { label: string; views: string }[];
   };
   proof: { value: string; label: string }[];
   services: {
@@ -44,14 +45,9 @@ export type Dict = {
     intro: string;
     items: { title: string; text: string; points: string[] }[];
   };
-  tech: {
-    heading: string;
-    intro: string;
-    items: { title: string; text: string }[];
-    proof: string;
-    cta: string;
-  };
   creators: {
+    tab: string;
+    soon: string;
     heading: string;
     intro: string;
     note: string;
@@ -73,7 +69,6 @@ export type Dict = {
     cta: string;
   };
   process: { heading: string; steps: { title: string; text: string }[] };
-  work: { heading: string; intro: string; items: { client: string; sector: string; result: string; detail: string }[] };
   contact: {
     heading: string;
     intro: string;
@@ -94,7 +89,7 @@ const ar: Dict = {
     description:
       "تصوير سينمائي، شبكة مبدعين محليين، إعلانات ممولة، ومواقع ومتاجر وتطبيقات. نحوّل محلّك أو مشروعك إلى علامة يعرفها الناس في وجدة والجهة الشرقية.",
   },
-  nav: { services: "الخدمات", tech: "المواقع والتقنية", portfolio: "نماذج أعمالنا", studio: "الاستوديو", creators: "المبدعون", packages: "الباقات", work: "أعمالنا", contact: "تواصل", cta: "اطلب عرضاً", theme: "تبديل الوضع النهاري/الليلي" },
+  nav: { services: "الخدمات", portfolio: "أعمالنا", studio: "الاستوديو", packages: "الباقات", contact: "تواصل", cta: "اطلب عرضاً", theme: "تبديل الوضع النهاري/الليلي" },
   hero: {
     kicker: "وكالة إنتاج وتسويق رقمي وتقنية — وجدة والجهة الشرقية",
     title: ["دورنا التحليق بعملك", "للمستوى الأعلى"],
@@ -102,13 +97,7 @@ const ar: Dict = {
     text:
       "من أول لقطة إلى أول زبون يدخل من الباب: فريق واحد يصوّر محتواك بجودة سينمائية، وينشره عبر شبكة مبدعين يتابعهم أكثر من 100 ألف شخص في الجهة الشرقية، ويدير إعلاناتك، ويبني موقعك ومتجرك وتطبيقك حتى تتحول المشاهدات إلى مبيعات.",
     primary: "احجز مكالمة مجانية",
-    secondary: "شاهد الباقات",
-    reels: [
-      { label: "افتتاح مطعم", views: "84K" },
-      { label: "عيادة تجميل", views: "121K" },
-      { label: "معرض أثاث", views: "67K" },
-      { label: "صالون سيارات", views: "95K" },
-    ],
+    secondary: "شاهد أعمالنا",
   },
   proof: [
     { value: "+100K", label: "متابع محلي تصل إليهم شبكتنا" },
@@ -142,35 +131,24 @@ const ar: Dict = {
       },
     ],
   },
-  tech: {
-    heading: "التقنية ليست خدمة إضافية، بل نصف عملنا",
-    intro:
-      "نبني الأدوات الرقمية التي تجعل التسويق يثمر: موقع يظهر في غوغل، متجر يبيع ليلاً، تطبيق يحجز بدلاً عنك، وأتمتة تردّ على زبائنك في ثوانٍ. كل باقة لدينا تتضمن جزءاً تقنياً، ويمكن طلب كل خدمة وحدها.",
-    items: [
-      { title: "مواقع تعريفية", text: "صفحات سريعة بثلاث لغات، مهيأة لمحركات البحث، تُفتح في أقل من ثانية على الهاتف." },
-      { title: "متاجر إلكترونية", text: "كتالوج، سلة، دفع عند الاستلام أو بالبطاقة، وربط مع التوصيل. تبيع وأنت نائم." },
-      { title: "تطبيقات ويب وهاتف", text: "حجز مواعيد، طلبات، برامج ولاء، أو أي فكرة تحتاج تطبيقاً خاصاً بمشروعك." },
-      { title: "أتمتة واتساب والذكاء الاصطناعي", text: "ردود تلقائية، تأكيد حجوزات، تذكير بالمواعيد، ومتابعة الزبائن دون تدخل يدوي." },
-      { title: "لوحات تحكم وتقارير", text: "أرقامك كلها في شاشة واحدة: مبيعات، رسائل، نتائج الحملات، محدّثة لحظياً." },
-      { title: "استضافة وصيانة وأمان", text: "نطاق، استضافة سريعة، نسخ احتياطي، تحديثات شهرية. موقعك لا يتوقف." },
-    ],
-    proof: "هذا الموقع بُني بنفس الأدوات التي نبني بها مواقع عملائنا: Next.js وSupabase وVercel. أربع لغات، نموذج متصل بقاعدة بيانات، وسرعة كاملة على الهاتف.",
-    cta: "ناقش مشروعك التقني",
-  },
+  studioTabs: { campaigns: "حملات إعلانية", creators: "فيديوهات المبدعين" },
   portfolio: {
-    heading: "نماذج من أعمالنا",
+    heading: "أعمالنا",
     intro: "21 موقعاً إلكترونياً، 6 تطبيقات هاتف، و3 أنظمة SaaS بنيناها بأنفسنا. اختر النموذج الأقرب لمشروعك ونبني لك مثله بهويتك.",
     note: "هذه نماذج مفاهيمية ببيانات تجريبية، أما أعمال عملائنا فمحمية باتفاقيات سرية.",
     filters: { all: "الكل", web: "مواقع", app: "تطبيقات", saas: "أنظمة SaaS" },
     kinds: { web: "موقع", app: "تطبيق", saas: "نظام SaaS" },
     view: "شاهد النموذج",
     likeThis: "أريد مثله",
+    built: "هذا الموقع بُني بنفس الأدوات التي نبني بها مواقع عملائنا: Next.js وSupabase وVercel. أربع لغات، نموذج متصل بقاعدة بيانات، وسرعة كاملة على الهاتف.",
     hint: "تدور وحدها، اسحبها لتديرها، واضغط على الشاشة الأمامية لفتح النموذج",
     showAll: "عرض كل النماذج",
     prev: "السابق",
     next: "التالي",
   },
   creators: {
+    tab: "فيديوهات المبدعين",
+    soon: "الفيديوهات قريباً",
     heading: "اختر الوجه الذي يناسب جمهورك",
     intro:
       "شبكة من المبدعين المحليين في وجدة وبركان والناظور، كل واحد منهم يملك جمهوراً حقيقياً في مجاله. أنت تختار، ونحن نصوّر وننشر ونقيس.",
@@ -300,15 +278,6 @@ const ar: Dict = {
       { title: "تقرير وتحسين", text: "أرقام واضحة: مشاهدات، رسائل، زيارات. ثم نكرر ما نجح." },
     ],
   },
-  work: {
-    heading: "نتائج من الجهة الشرقية",
-    intro: "أول خمسة عملاء يحصلون على سعر الإطلاق مقابل نشر أرقامهم هنا. كن واحداً منهم.",
-    items: [
-      { client: "مطعم — وجدة", sector: "مطاعم", result: "84K مشاهدة", detail: "فيديو افتتاح واحد، 130 رسالة حجز في 72 ساعة." },
-      { client: "عيادة — وجدة", sector: "صحة وتجميل", result: "121K مشاهدة", detail: "سلسلة من 3 فيديوهات، امتلأت مواعيد الشهر." },
-      { client: "معرض أثاث — بركان", sector: "تجزئة", result: "67K مشاهدة", detail: "تصوير منتجات + حملة ممولة، 40 زيارة للمعرض." },
-    ],
-  },
   contact: {
     heading: "لنتحدث عن مشروعك",
     intro: "اترك معلوماتك ونتصل بك خلال 24 ساعة، أو راسلنا مباشرة على واتساب.",
@@ -340,7 +309,7 @@ const ary: Dict = {
     description:
       "تصوير سينمائي، شبكة ديال المبدعين المحليين، إعلانات ممولة، ومواقع ومتاجر وتطبيقات. كنحوّلو محلك ولا مشروعك لعلامة كيعرفوها الناس فوجدة والجهة الشرقية.",
   },
-  nav: { services: "الخدمات", tech: "المواقع والتقنية", portfolio: "نماذج الخدمة", studio: "الستوديو", creators: "المبدعين", packages: "العروض", work: "النتائج", contact: "تواصل معانا", cta: "طلب عرض", theme: "بدّل بين النهار والليل" },
+  nav: { services: "الخدمات", portfolio: "الخدمة ديالنا", studio: "الستوديو", packages: "العروض", contact: "تواصل معانا", cta: "طلب عرض", theme: "بدّل بين النهار والليل" },
   hero: {
     kicker: "وكالة ديال الإنتاج والتسويق الرقمي والتقنية — وجدة والجهة الشرقية",
     title: ["دورنا نطلّعو بخدمتك", "لمستوى أعلى"],
@@ -348,13 +317,7 @@ const ary: Dict = {
     text:
       "من أول لقطة حتى لأول كليان كيدخل من الباب: فريق واحد كيصوّر ليك المحتوى بجودة سينمائية، كينشرو عبر شبكة ديال المبدعين كيتبعوهم كثر من 100 ألف واحد فالجهة الشرقية، كيدير ليك الإعلانات، وكيبني ليك الموقع والمتجر والتطبيق حتى يتحوّلو المشاهدات لمبيعات.",
     primary: "حجز مكالمة فابور",
-    secondary: "شوف العروض",
-    reels: [
-      { label: "افتتاح ريسطو", views: "84K" },
-      { label: "كلينيك ديال التجميل", views: "121K" },
-      { label: "معرض ديال الموبيليا", views: "67K" },
-      { label: "گاراج ديال الطوموبيلات", views: "95K" },
-    ],
+    secondary: "شوف الخدمة ديالنا",
   },
   proof: [
     { value: "+100K", label: "متابع محلي كتوصل ليهم الشبكة ديالنا" },
@@ -388,35 +351,24 @@ const ary: Dict = {
       },
     ],
   },
-  tech: {
-    heading: "التقنية ماشي خدمة زايدة، هي نص الخدمة ديالنا",
-    intro:
-      "كنبنيو الأدوات الرقمية اللي كتخلي التسويق يجيب نتيجة: موقع كيبان فگوگل، متجر كيبيع بالليل، تطبيق كيحجز بلاصتك، وأتمتة كتجاوب الكليان ديالك فثواني. كل عرض عندنا فيه جزء تقني، وكل خدمة تقدر تطلبها بوحدها.",
-    items: [
-      { title: "مواقع تعريفية", text: "صفحات سريعة بثلاث لغات، مهيأة لمحركات البحث، كتحل فأقل من ثانية فالتيليفون." },
-      { title: "متاجر إلكترونية", text: "كاتالوغ، سلة، خلاص عند التوصيل ولا بالكارط، وربط مع التوصيل. كتبيع ونتا ناعس." },
-      { title: "تطبيقات ويب وتيليفون", text: "حجز المواعيد، الطلبات، برامج الوفاء، ولا أي فكرة محتاجة تطبيق خاص بالمشروع ديالك." },
-      { title: "أتمتة واتساب والذكاء الاصطناعي", text: "ردود أوتوماتيكية، تأكيد الحجوزات، تذكير بالمواعيد، ومتابعة الكليان بلا تدخل يدوي." },
-      { title: "لوحات تحكم وتقارير", text: "الأرقام ديالك كاملين فشاشة وحدة: مبيعات، ميساجات، نتائج الحملات، محدّثة فالوقت." },
-      { title: "استضافة وصيانة وأمان", text: "نطاق، استضافة سريعة، نسخ احتياطية، تحديثات شهرية. الموقع ديالك ما كيوقفش." },
-    ],
-    proof: "هاد الموقع مبني بنفس الأدوات اللي كنبنيو بيها مواقع الكليان ديالنا: Next.js وSupabase وVercel. ربع لغات، فورم مربوط بقاعدة البيانات، وسرعة كاملة فالتيليفون.",
-    cta: "هضر معانا على المشروع التقني ديالك",
-  },
+  studioTabs: { campaigns: "حملات إعلانية", creators: "فيديوهات المبدعين" },
   portfolio: {
-    heading: "نماذج من الخدمة ديالنا",
+    heading: "الخدمة ديالنا",
     intro: "21 موقع إلكتروني، 6 تطبيقات ديال التيليفون، و3 أنظمة SaaS بنيناهم حنا. ختار النموذج اللي قريب للمشروع ديالك ونبنيو ليك بحالو بالهوية ديالك.",
     note: "هادو نماذج تجريبية بمعلومات ماشي حقيقية، أما خدمة الكليان ديالنا فمحمية باتفاقيات ديال السرية.",
     filters: { all: "كلشي", web: "مواقع", app: "تطبيقات", saas: "أنظمة SaaS" },
     kinds: { web: "موقع", app: "تطبيق", saas: "نظام SaaS" },
     view: "شوف النموذج",
     likeThis: "بغيت بحالو",
+    built: "هاد الموقع مبني بنفس الأدوات اللي كنبنيو بيها مواقع الكليان ديالنا: Next.js وSupabase وVercel. ربع لغات، فورم مربوط بقاعدة البيانات، وسرعة كاملة فالتيليفون.",
     hint: "كتدور بوحدها، جرّها باش تدوّرها، وكليكي على الشاشة اللي قدامك باش تحل النموذج",
     showAll: "شوف كاع النماذج",
     prev: "اللي قبل",
     next: "اللي من بعد",
   },
   creators: {
+    tab: "فيديوهات المبدعين",
+    soon: "الفيديوهات جايين قريب",
     heading: "ختار الوجه اللي كيناسب الجمهور ديالك",
     intro:
       "شبكة ديال المبدعين المحليين فوجدة وبركان والناظور، كل واحد فيهم عندو جمهور حقيقي فالمجال ديالو. نتا كتختار، وحنا كنصوّرو وكننشرو وكنقيسو.",
@@ -546,15 +498,6 @@ const ary: Dict = {
       { title: "تقرير وتحسين", text: "أرقام واضحة: مشاهدات، ميساجات، زيارات. ومن بعد كنعاودو اللي نجح." },
     ],
   },
-  work: {
-    heading: "نتائج من الجهة الشرقية",
-    intro: "أول خمسة ديال الكليان كياخدو ثمن الإطلاق مقابل نشر الأرقام ديالهم هنا. كون واحد منهم.",
-    items: [
-      { client: "ريسطو — وجدة", sector: "ريسطوهات", result: "84K مشاهدة", detail: "فيديو واحد ديال الافتتاح، 130 ميساج ديال الحجز ف72 ساعة." },
-      { client: "كلينيك — وجدة", sector: "صحة وتجميل", result: "121K مشاهدة", detail: "سلسلة ديال 3 فيديوهات، تعمّرو مواعيد الشهر." },
-      { client: "معرض موبيليا — بركان", sector: "تجارة", result: "67K مشاهدة", detail: "تصوير المنتوجات + حملة ممولة، 40 زيارة للمعرض." },
-    ],
-  },
   contact: {
     heading: "نهضرو على المشروع ديالك",
     intro: "خلي المعلومات ديالك وغنعيطو ليك ف24 ساعة، ولا صيفط لينا مباشرة فواتساب.",
@@ -586,7 +529,7 @@ const fr: Dict = {
     description:
       "Vidéo cinématographique, réseau de créateurs locaux, publicité payante, sites, boutiques et applications. Nous transformons votre commerce en marque connue à Oujda et dans l'Oriental.",
   },
-  nav: { services: "Services", tech: "Sites & tech", portfolio: "Réalisations", studio: "Studio", creators: "Créateurs", packages: "Offres", work: "Réalisations", contact: "Contact", cta: "Demander un devis", theme: "Basculer jour / nuit" },
+  nav: { services: "Services", portfolio: "Réalisations", studio: "Studio", packages: "Offres", contact: "Contact", cta: "Demander un devis", theme: "Basculer jour / nuit" },
   hero: {
     kicker: "Agence de production, marketing digital & tech — Oujda et l'Oriental",
     title: ["Notre rôle : faire décoller", "votre business"],
@@ -594,13 +537,7 @@ const fr: Dict = {
     text:
       "De la première prise au premier client qui passe la porte : une seule équipe filme votre contenu en qualité cinéma, le diffuse via un réseau de créateurs suivis par plus de 100 000 personnes dans l'Oriental, pilote vos publicités, et construit votre site, votre boutique et votre application jusqu'à ce que les vues deviennent des ventes.",
     primary: "Réserver un appel gratuit",
-    secondary: "Voir les offres",
-    reels: [
-      { label: "Ouverture restaurant", views: "84K" },
-      { label: "Clinique esthétique", views: "121K" },
-      { label: "Showroom meubles", views: "67K" },
-      { label: "Garage auto", views: "95K" },
-    ],
+    secondary: "Voir nos réalisations",
   },
   proof: [
     { value: "+100K", label: "abonnés locaux atteints par notre réseau" },
@@ -634,35 +571,24 @@ const fr: Dict = {
       },
     ],
   },
-  tech: {
-    heading: "La tech n'est pas une option : c'est la moitié de notre métier",
-    intro:
-      "Nous construisons les outils qui font fructifier le marketing : un site visible sur Google, une boutique qui vend la nuit, une application qui réserve à votre place, une automatisation qui répond à vos clients en quelques secondes. Chaque offre inclut une part technique, et chaque service se commande aussi seul.",
-    items: [
-      { title: "Sites vitrine", text: "Pages rapides en trois langues, optimisées pour les moteurs de recherche, chargées en moins d'une seconde sur mobile." },
-      { title: "Boutiques en ligne", text: "Catalogue, panier, paiement à la livraison ou par carte, liaison avec la livraison. Vous vendez en dormant." },
-      { title: "Applications web & mobile", text: "Prise de rendez-vous, commandes, programmes de fidélité, ou toute idée qui mérite une application à votre nom." },
-      { title: "Automatisation WhatsApp & IA", text: "Réponses automatiques, confirmation de réservations, rappels de rendez-vous, suivi des clients sans intervention manuelle." },
-      { title: "Tableaux de bord & rapports", text: "Tous vos chiffres sur un seul écran : ventes, messages, résultats de campagnes, mis à jour en temps réel." },
-      { title: "Hébergement, maintenance & sécurité", text: "Domaine, hébergement rapide, sauvegardes, mises à jour mensuelles. Votre site ne s'arrête jamais." },
-    ],
-    proof: "Ce site est construit avec les mêmes outils que ceux de nos clients : Next.js, Supabase, Vercel. Quatre langues, un formulaire relié à une base de données, et une vitesse totale sur mobile.",
-    cta: "Parler de votre projet tech",
-  },
+  studioTabs: { campaigns: "Campagnes publicitaires", creators: "Vidéos des créateurs" },
   portfolio: {
-    heading: "Exemples de nos réalisations",
+    heading: "Nos réalisations",
     intro: "21 sites web, 6 applications mobiles et 3 logiciels SaaS que nous avons construits. Choisissez l'exemple le plus proche de votre projet : nous construisons le vôtre à votre image.",
     note: "Ce sont des projets concept avec des données fictives ; les travaux de nos clients restent confidentiels.",
     filters: { all: "Tout", web: "Sites", app: "Applications", saas: "SaaS" },
     kinds: { web: "Site", app: "Application", saas: "SaaS" },
     view: "Voir l'exemple",
     likeThis: "Je veux le même",
+    built: "Ce site est construit avec les mêmes outils que ceux de nos clients : Next.js, Supabase, Vercel. Quatre langues, un formulaire relié à une base de données, et une vitesse totale sur mobile.",
     hint: "Elle tourne toute seule : faites-la glisser, cliquez sur l'écran de face pour ouvrir l'exemple",
     showAll: "Voir tous les exemples",
     prev: "Précédent",
     next: "Suivant",
   },
   creators: {
+    tab: "Vidéos des créateurs",
+    soon: "Vidéos bientôt en ligne",
     heading: "Choisissez le visage qui parle à votre public",
     intro:
       "Un réseau de créateurs locaux à Oujda, Berkane et Nador, chacun avec une vraie audience dans son domaine. Vous choisissez ; nous filmons, diffusons et mesurons.",
@@ -726,15 +652,6 @@ const fr: Dict = {
       { title: "Rapport et optimisation", text: "Des chiffres clairs : vues, messages, visites. Puis on répète ce qui marche." },
     ],
   },
-  work: {
-    heading: "Des résultats dans l'Oriental",
-    intro: "Les cinq premiers clients bénéficient du tarif de lancement en échange de la publication de leurs chiffres ici. Soyez l'un d'eux.",
-    items: [
-      { client: "Restaurant — Oujda", sector: "Restauration", result: "84K vues", detail: "Une vidéo d'ouverture, 130 messages de réservation en 72 h." },
-      { client: "Clinique — Oujda", sector: "Santé & beauté", result: "121K vues", detail: "Série de 3 vidéos, agenda du mois complet." },
-      { client: "Showroom meubles — Berkane", sector: "Commerce", result: "67K vues", detail: "Photos produits + campagne payante, 40 visites en magasin." },
-    ],
-  },
   contact: {
     heading: "Parlons de votre projet",
     intro: "Laissez vos coordonnées, nous vous rappelons sous 24 h. Ou écrivez-nous directement sur WhatsApp.",
@@ -766,7 +683,7 @@ const en: Dict = {
     description:
       "Cinematic video, a network of local creators, paid ads, websites, stores and apps. We turn your shop or project into a brand people know in Oujda and the Oriental region.",
   },
-  nav: { services: "Services", tech: "Web & tech", portfolio: "Showcase", studio: "Studio", creators: "Creators", packages: "Packages", work: "Work", contact: "Contact", cta: "Get a quote", theme: "Toggle day / night" },
+  nav: { services: "Services", portfolio: "Our work", studio: "Studio", packages: "Packages", contact: "Contact", cta: "Get a quote", theme: "Toggle day / night" },
   hero: {
     kicker: "Production, digital marketing & tech agency — Oujda and the Oriental",
     title: ["Our role: taking your business", "to the next level"],
@@ -774,13 +691,7 @@ const en: Dict = {
     text:
       "From the first frame to the first customer through the door: one team films your content at cinema quality, publishes it through a creator network followed by 100,000+ people in the Oriental, runs your ads, and builds your website, store and app until views become sales.",
     primary: "Book a free call",
-    secondary: "See packages",
-    reels: [
-      { label: "Restaurant opening", views: "84K" },
-      { label: "Aesthetic clinic", views: "121K" },
-      { label: "Furniture showroom", views: "67K" },
-      { label: "Car garage", views: "95K" },
-    ],
+    secondary: "See our work",
   },
   proof: [
     { value: "+100K", label: "local followers reached by our network" },
@@ -798,35 +709,24 @@ const en: Dict = {
       { title: "Websites, stores & apps", text: "A fast site that shows up on Google, an online store, a booking or ordering app, and automations that connect WhatsApp to your system. The site you're reading is an example of what we build.", points: ["Brochure sites and online stores", "Web and mobile apps", "WhatsApp automation and dashboards"] },
     ],
   },
-  tech: {
-    heading: "Tech isn't an add-on. It's half of what we do.",
-    intro:
-      "We build the digital tools that make marketing pay off: a site that ranks on Google, a store that sells overnight, an app that takes bookings for you, automation that answers your customers in seconds. Every package includes a tech component, and every service can be ordered on its own.",
-    items: [
-      { title: "Brochure websites", text: "Fast trilingual pages, search-engine ready, loading in under a second on mobile." },
-      { title: "Online stores", text: "Catalogue, cart, cash-on-delivery or card payment, delivery integration. You sell while you sleep." },
-      { title: "Web & mobile apps", text: "Appointment booking, orders, loyalty programs, or any idea that deserves an app of its own." },
-      { title: "WhatsApp & AI automation", text: "Auto-replies, booking confirmations, appointment reminders, customer follow-up with no manual work." },
-      { title: "Dashboards & reports", text: "All your numbers on one screen: sales, messages, campaign results, updated live." },
-      { title: "Hosting, maintenance & security", text: "Domain, fast hosting, backups, monthly updates. Your site never goes down." },
-    ],
-    proof: "This site is built with the same tools we use for clients: Next.js, Supabase, Vercel. Four languages, a form wired to a database, and full speed on mobile.",
-    cta: "Talk about your tech project",
-  },
+  studioTabs: { campaigns: "Ad campaigns", creators: "Creator videos" },
   portfolio: {
-    heading: "Examples of what we build",
+    heading: "Our work",
     intro: "21 websites, 6 mobile apps and 3 SaaS products we built ourselves. Pick the one closest to your project and we'll build yours in your brand.",
     note: "These are concept projects with sample data; client work stays under NDA.",
     filters: { all: "All", web: "Websites", app: "Apps", saas: "SaaS" },
     kinds: { web: "Website", app: "App", saas: "SaaS" },
     view: "View example",
     likeThis: "I want one like it",
+    built: "This site is built with the same tools we use for clients: Next.js, Supabase, Vercel. Four languages, a form wired to a database, and full speed on mobile.",
     hint: "It turns by itself: drag to spin it, click the front screen to open the example",
     showAll: "Show all examples",
     prev: "Previous",
     next: "Next",
   },
   creators: {
+    tab: "Creator videos",
+    soon: "Videos coming soon",
     heading: "Pick the face that speaks to your audience",
     intro: "A network of local creators across Oujda, Berkane and Nador, each with a real audience in their niche. You choose; we film, publish and measure.",
     note: "Figures are indicative and updated monthly.",
@@ -887,15 +787,6 @@ const en: Dict = {
       { title: "Shoot and edit", text: "One day at your place, video delivered within 48 hours." },
       { title: "Publish and advertise", text: "Posted through the network, campaign launched, monitored daily." },
       { title: "Report and improve", text: "Clear numbers: views, messages, visits. Then we repeat what worked." },
-    ],
-  },
-  work: {
-    heading: "Results from the Oriental",
-    intro: "Our first five clients get launch pricing in exchange for publishing their numbers here. Be one of them.",
-    items: [
-      { client: "Restaurant — Oujda", sector: "Food", result: "84K views", detail: "One opening video, 130 booking messages in 72 h." },
-      { client: "Clinic — Oujda", sector: "Health & beauty", result: "121K views", detail: "Three-video series, the month's agenda filled." },
-      { client: "Furniture showroom — Berkane", sector: "Retail", result: "67K views", detail: "Product shoot + paid campaign, 40 showroom visits." },
     ],
   },
   contact: {

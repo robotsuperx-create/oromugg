@@ -1,31 +1,33 @@
 import type { Dict } from "@/i18n/dictionaries";
+import type { Locale } from "@/i18n/config";
+import { STUDIO } from "@/content/studio";
 import { whatsappLink } from "@/lib/site";
 
-function Frame({ label, views, tall }: { label: string; views: string; tall?: boolean }) {
+type Poster = { src: string; brand: string; category: string };
+
+/** One frame of the drifting strip: a real campaign poster from the studio, no invented numbers. */
+function Frame({ src, brand, category, tall }: Poster & { tall?: boolean }) {
   return (
     <figure className={`frame w-full ${tall ? "" : "scale-[0.96]"}`}>
+      <img src={src} alt="" width={450} height={800} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
       <span className="frame-perfs" style={{ insetInlineStart: 6 }} aria-hidden="true" />
       <span className="frame-perfs" style={{ insetInlineEnd: 6 }} aria-hidden="true" />
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-12 w-12 rounded-full border border-lime/70 bg-black/40 flex items-center justify-center"
-      >
-        <svg width="14" height="16" viewBox="0 0 14 16" fill="var(--lime)">
-          <path d="M1 1.5v13l12-6.5z" />
-        </svg>
-      </span>
-      <figcaption className="absolute inset-x-5 bottom-5 flex items-end justify-between text-white">
-        <span className="text-[13px] leading-tight max-w-[70%]">{label}</span>
-        <span className="text-[13px] tabular-nums text-lime">▶ {views}</span>
+      <figcaption className="absolute inset-x-5 bottom-5 text-white">
+        <span className="block text-[15px] font-semibold leading-tight" translate="no">{brand}</span>
+        <span className="block text-[12.5px] opacity-80">{category}</span>
       </figcaption>
     </figure>
   );
 }
 
-export function Hero({ t }: { t: Dict["hero"] }) {
-  const reels = t.reels;
-  const colA = [...reels, ...reels];
-  const colB = [...reels.slice(2), ...reels.slice(0, 2), ...reels.slice(2), ...reels.slice(0, 2)];
+export function Hero({ t, locale }: { t: Dict["hero"]; locale: Locale }) {
+  // posters of the studio's campaign films and reels: real work, light to load
+  const posters: Poster[] = STUDIO.flatMap((b) =>
+    ["film", "r15", "r30"].map((id) => ({ src: `/studio/${b.slug}/${id}.jpg`, brand: b.name, category: b.category[locale] })),
+  );
+  const colA = posters.filter((_, i) => i % 2 === 0);
+  const colB = posters.filter((_, i) => i % 2 === 1);
 
   return (
     <section className="relative overflow-hidden">
@@ -53,7 +55,7 @@ export function Hero({ t }: { t: Dict["hero"] }) {
             <a href={whatsappLink("Salam, OROM UGG — ")} className="btn btn-primary">
               {t.primary}
             </a>
-            <a href="#packages" className="btn btn-outline">
+            <a href="#portfolio" className="btn btn-outline">
               {t.secondary}
             </a>
           </div>
@@ -70,14 +72,14 @@ export function Hero({ t }: { t: Dict["hero"] }) {
           <div className="absolute inset-0 grid grid-cols-2 gap-4 px-2">
             <div className="overflow-hidden">
               <div className="strip-drift flex flex-col gap-4">
-                {colA.map((r, i) => (
+                {[...colA, ...colA].map((r, i) => (
                   <Frame key={i} {...r} tall />
                 ))}
               </div>
             </div>
             <div className="overflow-hidden pt-16">
               <div className="strip-drift-slow flex flex-col gap-4">
-                {colB.map((r, i) => (
+                {[...colB, ...colB].map((r, i) => (
                   <Frame key={i} {...r} />
                 ))}
               </div>
