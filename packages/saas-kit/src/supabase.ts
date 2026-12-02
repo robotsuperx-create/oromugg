@@ -2,9 +2,9 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 // OROM UGG's own Supabase project. Publishable values only (safe in the browser); data is protected by RLS.
-// Set NEXT_PUBLIC_SUPABASE_KEY to the project's publishable key (Supabase → Settings → API Keys).
+// Defaults are this project's publishable key; NEXT_PUBLIC_SUPABASE_KEY overrides it.
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://rnaapworgmvbgvkskczt.supabase.co";
-export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY || "missing-NEXT_PUBLIC_SUPABASE_KEY";
+export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY || "sb_publishable_JSwJVlyduyft8iB4X6iDJQ_yMCfvsMR";
 
 let client: SupabaseClient | null = null;
 
