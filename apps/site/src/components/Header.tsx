@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 import { locales, localeLabels, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 
@@ -48,7 +47,6 @@ export function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }) {
               </Link>
             ))}
           </div>
-          <ThemeToggle label={t.theme} />
           <a href="#contact" className="btn btn-primary hidden sm:inline-flex !py-2.5 !px-4 text-sm">
             {t.cta}
           </a>

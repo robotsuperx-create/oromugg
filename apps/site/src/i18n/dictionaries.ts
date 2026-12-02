@@ -15,7 +15,7 @@ export type Pkg = {
 
 export type Dict = {
   meta: { title: string; description: string };
-  nav: { services: string; portfolio: string; studio: string; packages: string; contact: string; cta: string; theme: string };
+  nav: { services: string; portfolio: string; studio: string; packages: string; contact: string; cta: string };
   studioTabs: { campaigns: string; creators: string };
   portfolio: {
     heading: string;
@@ -90,7 +90,7 @@ const ar: Dict = {
     description:
       "تصوير سينمائي، شبكة مبدعين محليين، إعلانات ممولة، ومواقع ومتاجر وتطبيقات. نحوّل محلّك أو مشروعك إلى علامة يعرفها الناس في وجدة والجهة الشرقية.",
   },
-  nav: { services: "الخدمات", portfolio: "أعمالنا", studio: "الاستوديو", packages: "الباقات", contact: "تواصل", cta: "اطلب عرضاً", theme: "تبديل الوضع النهاري/الليلي" },
+  nav: { services: "الخدمات", portfolio: "أعمالنا", studio: "الاستوديو", packages: "الباقات", contact: "تواصل", cta: "اطلب عرضاً" },
   hero: {
     kicker: "وكالة إنتاج وتسويق رقمي وتقنية — وجدة والجهة الشرقية",
     title: ["دورنا التحليق بعملك", "للمستوى الأعلى"],
@@ -313,7 +313,7 @@ const ary: Dict = {
     description:
       "تصوير سينمائي، شبكة ديال المبدعين المحليين، إعلانات ممولة، ومواقع ومتاجر وتطبيقات. كنحوّلو محلك ولا مشروعك لعلامة كيعرفوها الناس فوجدة والجهة الشرقية.",
   },
-  nav: { services: "الخدمات", portfolio: "الخدمة ديالنا", studio: "الستوديو", packages: "العروض", contact: "تواصل معانا", cta: "طلب عرض", theme: "بدّل بين النهار والليل" },
+  nav: { services: "الخدمات", portfolio: "الخدمة ديالنا", studio: "الستوديو", packages: "العروض", contact: "تواصل معانا", cta: "طلب عرض" },
   hero: {
     kicker: "وكالة ديال الإنتاج والتسويق الرقمي والتقنية — وجدة والجهة الشرقية",
     title: ["دورنا نطلّعو بخدمتك", "لمستوى أعلى"],
@@ -536,7 +536,7 @@ const fr: Dict = {
     description:
       "Vidéo cinématographique, réseau de créateurs locaux, publicité payante, sites, boutiques et applications. Nous transformons votre commerce en marque connue à Oujda et dans l'Oriental.",
   },
-  nav: { services: "Services", portfolio: "Réalisations", studio: "Studio", packages: "Offres", contact: "Contact", cta: "Demander un devis", theme: "Basculer jour / nuit" },
+  nav: { services: "Services", portfolio: "Réalisations", studio: "Studio", packages: "Offres", contact: "Contact", cta: "Demander un devis" },
   hero: {
     kicker: "Agence de production, marketing digital & tech — Oujda et l'Oriental",
     title: ["Notre rôle : faire décoller", "votre business"],
@@ -693,7 +693,7 @@ const en: Dict = {
     description:
       "Cinematic video, a network of local creators, paid ads, websites, stores and apps. We turn your shop or project into a brand people know in Oujda and the Oriental region.",
   },
-  nav: { services: "Services", portfolio: "Our work", studio: "Studio", packages: "Packages", contact: "Contact", cta: "Get a quote", theme: "Toggle day / night" },
+  nav: { services: "Services", portfolio: "Our work", studio: "Studio", packages: "Packages", contact: "Contact", cta: "Get a quote" },
   hero: {
     kicker: "Production, digital marketing & tech agency — Oujda and the Oriental",
     title: ["Our role: taking your business", "to the next level"],

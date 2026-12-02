@@ -22,46 +22,6 @@
   color-scheme: dark;
 }
 
-/* Day mode: same identity, same lime, black becomes white.
-   Applied by CSS when the visitor's system prefers light (so the first paint is
-   already right), and by the header toggle via <html data-theme>. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --night: #ffffff;
-    --abyss: #f2f4ec;
-    --panel: #f7f8f3;
-    --panel-2: #eef2e3;
-    --snow: #121410;
-    --mist: #5c6057;
-    --dim: #7b7f78;
-    --lime: #d1fe17;
-    --lime-ink: #6a8a00;     /* darker lime so text stays readable on white */
-    --pistachio: #5f7a1a;
-    --olive: #2f3907;
-    --line: rgba(18, 20, 16, 0.1);
-    --line-strong: rgba(18, 20, 16, 0.24);
-    --glow: rgba(209, 254, 23, 0.55);
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --night: #ffffff;
-  --abyss: #f2f4ec;
-  --panel: #f7f8f3;
-  --panel-2: #eef2e3;
-  --snow: #121410;
-  --mist: #5c6057;
-  --dim: #7b7f78;
-  --lime: #d1fe17;
-  --lime-ink: #6a8a00;     /* darker lime so text stays readable on white */
-  --pistachio: #5f7a1a;
-  --olive: #2f3907;
-  --line: rgba(18, 20, 16, 0.1);
-  --line-strong: rgba(18, 20, 16, 0.24);
-  --glow: rgba(209, 254, 23, 0.55);
-  color-scheme: light;
-}
-
 @theme inline {
   --color-night: var(--night);
   --color-abyss: var(--abyss);
@@ -232,11 +192,6 @@ select.field option { background: var(--panel); color: var(--snow); }
 /* Hairline sections */
 .rule { border-top: 1px solid var(--line); }
 
-/* Theme toggle: show the icon of the mode you would switch to */
-.only-dark { display: inline; }
-.only-light { display: none; }
-:root[data-theme="light"] .only-dark { display: none; }
-:root[data-theme="light"] .only-light { display: inline; }
 
 /* ─── Self-rotating ring of example screens ─── */
 .ring-show { margin-top: 2.5rem; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--lime) 10%, transparent), transparent 60%), var(--abyss); }
