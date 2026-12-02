@@ -65,9 +65,9 @@ export function Hero({ t, locale }: { t: Dict["hero"]; locale: Locale }) {
     <section className="hero-cinema">
       <div className="hero-glow" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center pt-14 pb-16 lg:pt-20 lg:pb-24 min-h-[calc(100svh-4rem)]">
-        <div className="lg:col-span-6 relative z-10">
+        <div className="lg:col-span-7 relative z-10">
           <p className="hero-kicker rise">{t.kicker}</p>
-          <h1 className="display mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] text-white rise rise-2">
+          <h1 className="display mt-6 text-[clamp(2.4rem,5vw,4.6rem)] text-white rise rise-2">
             {t.title.map((line, i) => (
               <span key={i} className="block">{line}</span>
             ))}
@@ -80,7 +80,7 @@ export function Hero({ t, locale }: { t: Dict["hero"]; locale: Locale }) {
           </div>
         </div>
 
-        <div ref={stage} className="lg:col-span-6 wall rise rise-2" aria-hidden="true">
+        <div ref={stage} className="lg:col-span-5 wall rise rise-2" aria-hidden="true">
           <Screen slug={brands[0].slug} name={brands[0].name} category={brands[0].category[locale]} play={play} className="wall-side wall-a" />
           <Screen slug={brands[1].slug} name={brands[1].name} category={brands[1].category[locale]} play={play} className="wall-main" />
           <Screen slug={brands[2].slug} name={brands[2].name} category={brands[2].category[locale]} play={play} className="wall-side wall-b" />

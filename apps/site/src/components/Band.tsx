@@ -2,8 +2,8 @@
 export function Band({ words }: { words: string[] }) {
   const row = [...words, ...words];
   return (
-    <div className="band" aria-label={words.join(", ")}>
-      <div className="band-track" dir="ltr">
+    <div className="band" dir="ltr" aria-label={words.join(", ")}>
+      <div className="band-track">
         {[0, 1].map((k) => (
           <div key={k} className="band-run" aria-hidden={k === 1}>
             {row.map((w, i) => (
