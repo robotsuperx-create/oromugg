@@ -1,0 +1,30 @@
+import type { Tx } from "@/kit/i18n/core";
+
+/** Copy shared by several pages and components of The Alder House. */
+export const L = {
+  home: { en: "Home", fr: "Accueil", ar: "الرئيسية", da: "الرئيسية" },
+  rooms: { en: "Rooms", fr: "Chambres", ar: "الغرف", da: "البيوت" },
+  dining: { en: "Dining", fr: "Table", ar: "المائدة", da: "الماكلة" },
+  experiences: { en: "Experiences", fr: "Expériences", ar: "التجارب", da: "التجارب" },
+  offers: { en: "Offers", fr: "Offres", ar: "العروض", da: "العروض" },
+  gatherings: { en: "Gatherings", fr: "Réceptions", ar: "التجمعات", da: "اللمّات" },
+  theHouse: { en: "The house", fr: "La maison", ar: "البيت", da: "الدار" },
+  myStays: { en: "My stays", fr: "Mes séjours", ar: "إقاماتي", da: "الإقامات ديالي" },
+  book: { en: "Book a stay", fr: "Réserver un séjour", ar: "احجز إقامة", da: "حجز إقامة" },
+  gettingHere: { en: "Getting here", fr: "Venir", ar: "الوصول إلينا", da: "كيفاش توصل" },
+  giftCards: { en: "Gift cards", fr: "Cartes cadeaux", ar: "بطاقات الهدايا", da: "كارطات الكادو" },
+  contact: { en: "Contact", fr: "Contact", ar: "اتصل بنا", da: "تواصل معانا" },
+  checkIn: { en: "Check-in", fr: "Arrivée", ar: "الوصول", da: "الدخول" },
+  checkOut: { en: "Check-out", fr: "Départ", ar: "المغادرة", da: "الخروج" },
+  adults: { en: "Adults", fr: "Adultes", ar: "البالغون", da: "الكبار" },
+  children: { en: "Children", fr: "Enfants", ar: "الأطفال", da: "الدراري" },
+  ages: { en: "Ages 2–12", fr: "De 2 à 12 ans", ar: "من 2 إلى 12 سنة", da: "من 2 حتى ل 12 عام" },
+  chooseDates: { en: "Choose your dates", fr: "Choisissez vos dates", ar: "اختر تواريخك", da: "ختار التواريخ ديالك" },
+  taxes: { en: "Taxes (12%)", fr: "Taxes (12 %)", ar: "الضرائب (12%)", da: "الضرائب (12%)" },
+  total: { en: "Total", fr: "Total", ar: "المجموع", da: "المجموع" },
+  room: { en: "Room", fr: "Chambre", ar: "الغرفة", da: "البيت" },
+  sleeps: { en: "Sleeps", fr: "Couchages", ar: "يتسع لـ", da: "كيكفي" },
+  included: { en: "Included", fr: "Compris", ar: "مشمول", da: "داخل" },
+  free: { en: "Free", fr: "Gratuit", ar: "مجانًا", da: "فابور" },
+  arrow: { en: "→", fr: "→", ar: "←", da: "←" },
+} satisfies Record<string, Tx>;

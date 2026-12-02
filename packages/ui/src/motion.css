@@ -1,0 +1,64 @@
+/* Motion layer used by <Motion />. Only active once the script has run (data-motion="on"),
+   so pages render normally without JavaScript or under reduced motion. */
+html:has([data-motion="on"]) { scroll-behavior: smooth; }
+
+[data-motion="on"] [data-m-reveal] {
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--m-i, 0) * 70ms),
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--m-i, 0) * 70ms),
+    filter 0.9s ease calc(var(--m-i, 0) * 70ms);
+}
+[data-motion="on"] [data-m-reveal]:not([data-m-in]) { opacity: 0; translate: 0 28px; filter: blur(6px); }
+
+/* headings wipe up from a mask, like a title card */
+[data-motion="on"] [data-m-head] {
+  transition:
+    clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--m-i, 0) * 60ms),
+    translate 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--m-i, 0) * 60ms),
+    opacity 0.6s ease calc(var(--m-i, 0) * 60ms);
+  clip-path: inset(-0.2em -0.2em -0.3em -0.2em);
+}
+[data-motion="on"] [data-m-head]:not([data-m-in]) { clip-path: inset(0 0 100% 0); translate: 0 0.35em; opacity: 0; }
+
+/* card tilt with a soft light that follows the pointer */
+[data-m-tilt] {
+  transform: perspective(900px) rotateX(var(--m-rx, 0deg)) rotateY(var(--m-ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+[data-m-tilt][data-m-hover] { transition-duration: 0.12s; }
+[data-m-tilt]:not([data-m-noglare])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--m-gx, 50%) var(--m-gy, 50%), rgba(255, 255, 255, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: soft-light;
+}
+[data-m-tilt][data-m-hover]:not([data-m-noglare])::after { opacity: 1; }
+
+/* magnetic buttons */
+[data-m-mag] { translate: var(--m-mx, 0px) var(--m-my, 0px); transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s, color 0.2s, box-shadow 0.2s; }
+
+/* reading progress */
+.m-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 9999;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--m-progress, currentColor);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-m-reveal], [data-m-head] { opacity: 1 !important; translate: none !important; filter: none !important; clip-path: none !important; }
+  [data-m-tilt] { transform: none !important; }
+  .m-progress { display: none; }
+}

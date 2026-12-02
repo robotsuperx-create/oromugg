@@ -1,0 +1,28 @@
+{
+  "name": "@orom/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./base.css": "./src/base.css",
+    "./security-headers": {
+      "types": "./src/security-headers.d.mts",
+      "default": "./src/security-headers.mjs"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "next": ">=15",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^19",
+    "next": "16.4.2",
+    "react": "19.3.0",
+    "typescript": "^5"
+  }
+}

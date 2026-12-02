@@ -1,0 +1,35 @@
+/* ---------- top strip of translated sites: the same look as @orom/ui ConceptBanner, plus the language links ---------- */
+.kit-strip {
+  background: var(--banner-bg); color: var(--banner-ink); font-size: 13px; line-height: 20px; padding: 8px 16px;
+  display: flex; gap: 6px 12px; align-items: center; justify-content: center; flex-wrap: wrap;
+}
+.kit-strip > a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.kit-langs { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: 6px; padding-inline-start: 12px; border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.kit-langs a {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 7px; border-radius: 999px;
+  color: inherit; text-decoration: none; opacity: .72; font-size: 12.5px; letter-spacing: .02em; transition: opacity .15s, background-color .15s;
+}
+.kit-langs a:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.kit-langs a[aria-current="true"] { opacity: 1; font-weight: 700; background: color-mix(in srgb, currentColor 16%, transparent); }
+.kit-langs a:lang(ar) { font-size: 13px; letter-spacing: 0; }
+@media (max-width: 520px) {
+  .kit-strip { gap: 2px 12px; padding: 6px 12px; }
+  .kit-langs { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; flex-basis: 100%; justify-content: center; }
+}
+
+/* ---------- right-to-left: the kit's own chrome ---------- */
+/* Arabic letters join: tracking breaks them apart, so it is switched off everywhere on Arabic pages. */
+html[dir="rtl"] body *:not([dir="ltr"]):not([dir="ltr"] *) { letter-spacing: 0 !important; }
+/* Arabic has no italic; emphasis keeps its colour and weight instead. */
+html[dir="rtl"] :is(em, i, cite, address) { font-style: normal; }
+/* Left-to-right islands inside Arabic text: numbers, prices, phones, emails, codes. */
+.kit-ltr, bdi.kit-ltr { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] :is(input[type="email"], input[type="tel"], input[type="url"], input[type="number"]) { direction: ltr; text-align: right; }
+html[dir="rtl"] :is(input[type="email"], input[type="tel"], input[type="url"])::placeholder { text-align: right; }
+
+/* phone menu: the drawer comes in from the left */
+html[dir="rtl"] .kit-drawer { right: auto; left: 0; transform: translateX(-100%); }
+html[dir="rtl"] .kit-drawer[data-open] { transform: none; box-shadow: 20px 0 60px -20px rgba(0,0,0,.4); }
+html[dir="rtl"] .kit-drawer li { transform: translateX(-16px); }
+html[dir="rtl"] .kit-drawer[data-open] li { transform: none; }
+html[dir="rtl"] .kit-drawer-x { right: auto; left: 18px; }

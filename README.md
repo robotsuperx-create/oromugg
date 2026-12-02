@@ -1,45 +1,45 @@
-# OROM UGG — site de l'agence
+# OROM UGG
 
-Next.js 16 · Tailwind 4 · quadrilingue (ar / ary darija / fr / en, RTL automatique) · thème jour/nuit (bouton dans l'en-tête, choix mémorisé) + accent lime · prêt pour Vercel.
+The agency site and every example it shows, in one self-contained repo: nothing here depends on any other site or database.
 
-## Lancer en local
+| Path | What it is | Port |
+| --- | --- | --- |
+| `apps/site` | Agency site (ar / Darija / fr / en, day + night), portfolio ring, AI studio | 3000 |
+| `apps/demos` | 21 example websites, plus the 6 mobile apps as web builds under `/apps/<app>/` | 3200 |
+| `apps/supportly` | AI support desk (SaaS example) | 3301 |
+| `apps/clinicflow` | Clinic scheduling, notes, invoices (SaaS example) | 3302 |
+| `apps/ledgerly` | Freelancer pipeline, time, invoices (SaaS example) | 3303 |
+| `apps/mobile` | Source of the 6 Expo apps (npm, not pnpm) | |
+| `packages/ui`, `packages/saas-kit` | Shared brand, links, banner, SaaS auth and UI | |
+| `supabase/` | Migrations (leads + the three SaaS) and edge functions | |
 
-```bash
-npm install
-npm run dev
+## Run locally
+
+```powershell
+corepack enable          # once, gives you pnpm
+pnpm install
+pnpm dev                 # all apps, each on its port
+pnpm --filter site dev   # only the agency site
 ```
 
-Ouvrir http://localhost:3000 — redirige vers `/ar`, `/ary`, `/fr` ou `/en` selon la langue du navigateur.
+Open http://localhost:3000. The portfolio's buttons open the examples on the local ports above.
 
-## Déployer sur Vercel
+## Database (OROM UGG's own Supabase project `rnaapworgmvbgvkskczt`)
 
-1. Pousser ce dossier sur un dépôt GitHub.
-2. Sur vercel.com → "Add New Project" → importer le dépôt. Aucun réglage spécial.
-3. Ajouter les variables d'environnement (voir `.env.example`), puis "Deploy".
+1. Run `supabase/setup-saas.sql` once in Supabase → SQL Editor (or `supabase link` + `supabase db push`).
+2. Deploy the edge functions: `supabase functions deploy account demo-login sp-answer sp-ingest`.
+3. Set the function secret `ANTHROPIC_API_KEY` (Supportly's AI answers) in Supabase → Edge Functions → Secrets.
+4. Put the project's publishable key in `NEXT_PUBLIC_SUPABASE_KEY` for the three SaaS apps.
 
-## Variables d'environnement
+## Deploy (Vercel)
 
-| Variable | Rôle |
-|---|---|
-| `NEXT_PUBLIC_WHATSAPP` | Numéro WhatsApp de l'agence, chiffres seulement (ex. `2126XXXXXXXX`) |
-| `NEXT_PUBLIC_EMAIL` | Email affiché dans la section contact |
-| `NEXT_PUBLIC_INSTAGRAM`, `NEXT_PUBLIC_TIKTOK` | Liens des pages |
-| `NEXT_PUBLIC_SITE_URL` | URL finale (pour les balises SEO / OpenGraph) |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Enregistrement des demandes du formulaire dans la table `public.leads` (migration dans `supabase/migrations/`). Sans ces clés, les demandes sont écrites dans les logs Vercel. |
-| `RESEND_API_KEY`, `LEADS_TO`, `LEADS_FROM` | Notification email optionnelle de chaque demande via resend.com. |
+One Vercel project per app, each with its Root Directory set to `apps/<name>`. Then either set
+`NEXT_PUBLIC_BASE_DOMAIN=oromugg.com` on all of them (site on the root domain, `demos.`, `supportly.`, `clinicflow.`,
+`ledgerly.` subdomains) or the explicit `NEXT_PUBLIC_URL_*` addresses. All variables: `.env.example`.
 
-## Modifier les textes
+## Editing
 
-Tout le contenu (titres, offres, prix, créateurs, étapes) est dans `src/i18n/dictionaries.ts`, un bloc par langue. Les prix sont des chaînes libres.
-
-## Structure
-
-```
-src/app/[locale]/        page + layout (lang, dir, fonts, SEO)
-src/app/api/contact/     réception du formulaire → Supabase (+ email optionnel)
-supabase/migrations/     schéma de la table leads
-src/components/          Header, Hero, Proof, Services, Creators, Packages, Process, Work, Contact, Footer
-src/i18n/                locales + dictionnaires
-src/lib/site.ts          coordonnées de l'agence
-src/proxy.ts             redirection vers la langue du visiteur
-```
+- Agency texts, packages and prices: `apps/site/src/i18n/dictionaries.ts`.
+- Portfolio list: `apps/site/src/content/portfolio.ts`; studio campaigns: `apps/site/src/content/studio.ts`.
+- Brand name, contact and every example's address: `packages/ui/src/site.ts`.
+- How the demo websites are built and translated: `apps/demos/README.md`.

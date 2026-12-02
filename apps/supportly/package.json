@@ -1,0 +1,27 @@
+{
+  "name": "supportly",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3301",
+    "build": "next build",
+    "start": "next start -p 3301",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@orom/saas-kit": "workspace:*",
+    "@orom/ui": "workspace:*",
+    "@supabase/supabase-js": "^2.49.4",
+    "next": "16.4.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
