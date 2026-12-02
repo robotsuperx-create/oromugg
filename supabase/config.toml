@@ -1,0 +1,15 @@
+# Deploy settings for the edge functions (supabase functions deploy --project-ref rnaapworgmvbgvkskczt).
+project_id = "oromugg"
+
+# Public endpoints: they check the caller themselves (and rate-limit), so the gateway must not require a JWT.
+[functions.account]
+verify_jwt = false
+
+[functions.demo-login]
+verify_jwt = false
+
+[functions.sp-answer]
+verify_jwt = true
+
+[functions.sp-ingest]
+verify_jwt = true
