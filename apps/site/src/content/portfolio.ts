@@ -18,7 +18,7 @@ export type PortfolioItem = {
   line: Record<Locale, string>;
 };
 
-export const PORTFOLIO: PortfolioItem[
+export const PORTFOLIO: PortfolioItem[] = [
   {
     slug: "vantor", name: "Vantor Motors", kind: "web", poster: "vantor", stack: "Next.js · Generated film · Configurator", demo: "vantor",
     line: {
