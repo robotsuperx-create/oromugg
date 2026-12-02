@@ -133,7 +133,7 @@ const ar: Dict = {
       },
     ],
   },
-  studioTabs: { campaigns: "حملات إعلانية", creators: "فيديوهات المبدعين" },
+  studioTabs: { campaigns: "حملات إعلامية بالذكاء الاصطناعي", creators: "حملات إعلامية بمؤثرين حقيقيين" },
   portfolio: {
     heading: "أعمالنا",
     intro: "عملنا على مشاريع كثيرة لعملائنا، لكننا نحترم خصوصيتهم، فلا ننشر عنهم أي شيء. ما تراه هنا نماذج من إنجازنا نملكها نحن: 21 موقعاً و6 تطبيقات و3 أنظمة SaaS، وضعناها لتقريب الفكرة فقط.",
@@ -149,7 +149,7 @@ const ar: Dict = {
     next: "التالي",
   },
   creators: {
-    tab: "فيديوهات المبدعين",
+    tab: "حملات إعلامية بمؤثرين حقيقيين",
     soon: "الفيديوهات قريباً",
     heading: "اختر الوجه الذي يناسب جمهورك",
     intro:
@@ -356,7 +356,7 @@ const ary: Dict = {
       },
     ],
   },
-  studioTabs: { campaigns: "حملات إعلانية", creators: "فيديوهات المبدعين" },
+  studioTabs: { campaigns: "حملات إعلامية بالذكاء الاصطناعي", creators: "حملات إعلامية بمؤثرين حقيقيين" },
   portfolio: {
     heading: "الخدمة ديالنا",
     intro: "خدمنا على بزاف ديال المشاريع للكليان ديالنا، ولكن كنحترمو الخصوصية ديالهم، داكشي علاش ما كننشرو عليهم والو. اللي كتشوف هنا نماذج ديالنا حنا: 21 موقع، 6 تطبيقات و3 أنظمة SaaS، حطيناهم غير باش نقرّبو ليك الفكرة.",
@@ -372,7 +372,7 @@ const ary: Dict = {
     next: "اللي من بعد",
   },
   creators: {
-    tab: "فيديوهات المبدعين",
+    tab: "حملات إعلامية بمؤثرين حقيقيين",
     soon: "الفيديوهات جايين قريب",
     heading: "ختار الوجه اللي كيناسب الجمهور ديالك",
     intro:
@@ -579,7 +579,7 @@ const fr: Dict = {
       },
     ],
   },
-  studioTabs: { campaigns: "Campagnes publicitaires", creators: "Vidéos des créateurs" },
+  studioTabs: { campaigns: "Campagnes médias par IA", creators: "Campagnes médias avec de vrais influenceurs" },
   portfolio: {
     heading: "Nos réalisations",
     intro: "Nous avons réalisé de nombreux projets pour nos clients, mais nous respectons leur confidentialité : nous ne publions rien à leur sujet. Ce que vous voyez ici sont nos propres modèles, 21 sites, 6 applications et 3 logiciels SaaS, présentés uniquement pour illustrer l'idée.",
@@ -595,7 +595,7 @@ const fr: Dict = {
     next: "Suivant",
   },
   creators: {
-    tab: "Vidéos des créateurs",
+    tab: "Campagnes médias avec de vrais influenceurs",
     soon: "Vidéos bientôt en ligne",
     heading: "Choisissez le visage qui parle à votre public",
     intro:
@@ -720,7 +720,7 @@ const en: Dict = {
       { title: "Websites, stores & apps", text: "A fast site that shows up on Google, an online store, a booking or ordering app, and automations that connect WhatsApp to your system. The site you're reading is an example of what we build.", points: ["Brochure sites and online stores", "Web and mobile apps", "WhatsApp automation and dashboards"] },
     ],
   },
-  studioTabs: { campaigns: "Ad campaigns", creators: "Creator videos" },
+  studioTabs: { campaigns: "AI media campaigns", creators: "Media campaigns with real influencers" },
   portfolio: {
     heading: "Our work",
     intro: "We have built many projects for our clients, but we respect their privacy, so we publish nothing about them. What you see here are our own models: 21 websites, 6 apps and 3 SaaS products, shown only to give you the idea.",
@@ -736,7 +736,7 @@ const en: Dict = {
     next: "Next",
   },
   creators: {
-    tab: "Creator videos",
+    tab: "Media campaigns with real influencers",
     soon: "Videos coming soon",
     heading: "Pick the face that speaks to your audience",
     intro: "A network of local creators across Oujda, Berkane and Nador, each with a real audience in their niche. You choose; we film, publish and measure.",
