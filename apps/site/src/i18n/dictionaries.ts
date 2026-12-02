@@ -136,8 +136,8 @@ const ar: Dict = {
   studioTabs: { campaigns: "حملات إعلانية", creators: "فيديوهات المبدعين" },
   portfolio: {
     heading: "أعمالنا",
-    intro: "21 موقعاً إلكترونياً، 6 تطبيقات هاتف، و3 أنظمة SaaS بنيناها بأنفسنا. اختر النموذج الأقرب لمشروعك ونبني لك مثله بهويتك.",
-    note: "هذه نماذج مفاهيمية ببيانات تجريبية، أما أعمال عملائنا فمحمية باتفاقيات سرية.",
+    intro: "عملنا على مشاريع كثيرة لعملائنا، لكننا نحترم خصوصيتهم، فلا ننشر عنهم أي شيء. ما تراه هنا نماذج من إنجازنا نملكها نحن: 21 موقعاً و6 تطبيقات و3 أنظمة SaaS، وضعناها لتقريب الفكرة فقط.",
+    note: "نستطيع بناء أي موقع أو تطبيق تحتاجه، حتى لو لم يكن له نموذج هنا.",
     filters: { all: "الكل", web: "مواقع", app: "تطبيقات", saas: "أنظمة SaaS" },
     kinds: { web: "موقع", app: "تطبيق", saas: "نظام SaaS" },
     view: "شاهد النموذج",
@@ -359,8 +359,8 @@ const ary: Dict = {
   studioTabs: { campaigns: "حملات إعلانية", creators: "فيديوهات المبدعين" },
   portfolio: {
     heading: "الخدمة ديالنا",
-    intro: "21 موقع إلكتروني، 6 تطبيقات ديال التيليفون، و3 أنظمة SaaS بنيناهم حنا. ختار النموذج اللي قريب للمشروع ديالك ونبنيو ليك بحالو بالهوية ديالك.",
-    note: "هادو نماذج تجريبية بمعلومات ماشي حقيقية، أما خدمة الكليان ديالنا فمحمية باتفاقيات ديال السرية.",
+    intro: "خدمنا على بزاف ديال المشاريع للكليان ديالنا، ولكن كنحترمو الخصوصية ديالهم، داكشي علاش ما كننشرو عليهم والو. اللي كتشوف هنا نماذج ديالنا حنا: 21 موقع، 6 تطبيقات و3 أنظمة SaaS، حطيناهم غير باش نقرّبو ليك الفكرة.",
+    note: "نقدرو نبنيو ليك أي موقع ولا تطبيق محتاجو، واخا ما يكونش عندو نموذج هنا.",
     filters: { all: "كلشي", web: "مواقع", app: "تطبيقات", saas: "أنظمة SaaS" },
     kinds: { web: "موقع", app: "تطبيق", saas: "نظام SaaS" },
     view: "شوف النموذج",
@@ -582,8 +582,8 @@ const fr: Dict = {
   studioTabs: { campaigns: "Campagnes publicitaires", creators: "Vidéos des créateurs" },
   portfolio: {
     heading: "Nos réalisations",
-    intro: "21 sites web, 6 applications mobiles et 3 logiciels SaaS que nous avons construits. Choisissez l'exemple le plus proche de votre projet : nous construisons le vôtre à votre image.",
-    note: "Ce sont des projets concept avec des données fictives ; les travaux de nos clients restent confidentiels.",
+    intro: "Nous avons réalisé de nombreux projets pour nos clients, mais nous respectons leur confidentialité : nous ne publions rien à leur sujet. Ce que vous voyez ici sont nos propres modèles, 21 sites, 6 applications et 3 logiciels SaaS, présentés uniquement pour illustrer l'idée.",
+    note: "Nous pouvons construire n'importe quel site ou application, même s'il n'a pas de modèle ici.",
     filters: { all: "Tout", web: "Sites", app: "Applications", saas: "SaaS" },
     kinds: { web: "Site", app: "Application", saas: "SaaS" },
     view: "Voir l'exemple",
@@ -723,8 +723,8 @@ const en: Dict = {
   studioTabs: { campaigns: "Ad campaigns", creators: "Creator videos" },
   portfolio: {
     heading: "Our work",
-    intro: "21 websites, 6 mobile apps and 3 SaaS products we built ourselves. Pick the one closest to your project and we'll build yours in your brand.",
-    note: "These are concept projects with sample data; client work stays under NDA.",
+    intro: "We have built many projects for our clients, but we respect their privacy, so we publish nothing about them. What you see here are our own models: 21 websites, 6 apps and 3 SaaS products, shown only to give you the idea.",
+    note: "We can build any site or app you need, even if there is no model for it here.",
     filters: { all: "All", web: "Websites", app: "Apps", saas: "SaaS" },
     kinds: { web: "Website", app: "App", saas: "SaaS" },
     view: "View example",
