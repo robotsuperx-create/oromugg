@@ -10,7 +10,11 @@ export type CreatorVideo = { src: string; poster?: string };
 export type CreatorMedia = { id: string; featured?: boolean; videos: CreatorVideo[] };
 
 export const CREATORS: CreatorMedia[] = [
-  { id: "mariam", featured: true, videos: [] },
+  {
+    id: "mariam",
+    featured: true,
+    videos: [1, 2, 3, 4].map((n) => ({ src: `/creators/mariam/mariam-${n}.mp4`, poster: `/creators/mariam/mariam-${n}.jpg` })),
+  },
   { id: "creator-2", videos: [] },
   { id: "creator-3", videos: [] },
   { id: "creator-4", videos: [] },
