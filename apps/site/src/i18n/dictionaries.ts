@@ -158,7 +158,7 @@ const ar: Dict = {
     join: "صانع محتوى؟ انضم إلى الشبكة",
     joinText: "ندفع لك مقابل كل فيديو إعلاني، ونتكفل بالتصوير والمونتاج. أنت تظهر وتتحدث فقط.",
     people: [
-      { name: "مريم", niche: "لايف ستايل ومطاعم", city: "وجدة", reach: "100K+" },
+      { name: "مريم", niche: "لايف ستايل ومطاعم", city: "الجهة الشرقية", reach: "100K+" },
       { name: "مبدع ٢", niche: "سيارات وتقنية", city: "وجدة", reach: "قريباً" },
       { name: "مبدعة ٣", niche: "جمال وموضة", city: "بركان", reach: "قريباً" },
       { name: "مبدع ٤", niche: "رياضة وصحة", city: "الناظور", reach: "قريباً" },
@@ -381,7 +381,7 @@ const ary: Dict = {
     join: "صانع محتوى؟ دخل معانا فالشبكة",
     joinText: "كنخلصوك على كل فيديو إعلاني، وكنتكلفو بالتصوير والمونطاج. نتا غير كتبان وكتهضر.",
     people: [
-      { name: "مريم", niche: "لايف ستايل وريسطوهات", city: "وجدة", reach: "100K+" },
+      { name: "مريم", niche: "لايف ستايل وريسطوهات", city: "الجهة الشرقية", reach: "100K+" },
       { name: "مبدع 2", niche: "طوموبيلات وتكنولوجيا", city: "وجدة", reach: "قريباً" },
       { name: "مبدعة 3", niche: "جمال وموضة", city: "بركان", reach: "قريباً" },
       { name: "مبدع 4", niche: "رياضة وصحة", city: "الناظور", reach: "قريباً" },
@@ -604,7 +604,7 @@ const fr: Dict = {
     join: "Créateur de contenu ? Rejoignez le réseau",
     joinText: "Nous vous payons pour chaque vidéo publicitaire et gérons tournage et montage. Vous n'avez qu'à apparaître et parler.",
     people: [
-      { name: "Meryem", niche: "Lifestyle & restaurants", city: "Oujda", reach: "100K+" },
+      { name: "Meryem", niche: "Lifestyle & restaurants", city: "l'Oriental", reach: "100K+" },
       { name: "Créateur 2", niche: "Auto & tech", city: "Oujda", reach: "Bientôt" },
       { name: "Créatrice 3", niche: "Beauté & mode", city: "Berkane", reach: "Bientôt" },
       { name: "Créateur 4", niche: "Sport & santé", city: "Nador", reach: "Bientôt" },
@@ -744,7 +744,7 @@ const en: Dict = {
     join: "Content creator? Join the network",
     joinText: "We pay you per ad video and handle shooting and editing. You just show up and talk.",
     people: [
-      { name: "Meryem", niche: "Lifestyle & restaurants", city: "Oujda", reach: "100K+" },
+      { name: "Meryem", niche: "Lifestyle & restaurants", city: "the Oriental region", reach: "100K+" },
       { name: "Creator 2", niche: "Cars & tech", city: "Oujda", reach: "Soon" },
       { name: "Creator 3", niche: "Beauty & fashion", city: "Berkane", reach: "Soon" },
       { name: "Creator 4", niche: "Sport & health", city: "Nador", reach: "Soon" },

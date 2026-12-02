@@ -5,7 +5,11 @@ import type { Dict } from "@/i18n/dictionaries";
 import { CREATORS, type CreatorVideo } from "@/content/creators";
 import { whatsappLink } from "@/lib/site";
 
-/** A vertical video that plays muted while on screen; tap to unmute. */
+/** The reel currently playing with sound: while one is heard, every other reel stays silent and paused. */
+let speaking: HTMLVideoElement | null = null;
+const SPEAK = "orom:reel-speak";
+
+/** A vertical video that plays muted while on screen; tap to unmute, which silences the others. */
 function Reel({ v, label }: { v: CreatorVideo; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -15,13 +19,26 @@ function Reel({ v, label }: { v: CreatorVideo; label: string }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.intersectionRatio >= 0.6 && !reduce) el.play().catch(() => {});
+        const free = !speaking || speaking === el;
+        if (e.intersectionRatio >= 0.6 && !reduce && free) el.play().catch(() => {});
         else el.pause();
       },
       { threshold: [0, 0.6] },
     );
     io.observe(el);
-    return () => io.disconnect();
+    // another reel started talking: go quiet and wait
+    const onSpeak = (ev: Event) => {
+      if ((ev as CustomEvent<HTMLVideoElement>).detail === el) return;
+      el.muted = true;
+      setMuted(true);
+      el.pause();
+    };
+    window.addEventListener(SPEAK, onSpeak);
+    return () => {
+      io.disconnect();
+      window.removeEventListener(SPEAK, onSpeak);
+      if (speaking === el) speaking = null;
+    };
   }, []);
   return (
     <button
@@ -31,8 +48,15 @@ function Reel({ v, label }: { v: CreatorVideo; label: string }) {
       onClick={() => {
         const el = ref.current;
         if (!el) return;
-        el.muted = !muted;
-        setMuted(!muted);
+        const next = !muted;
+        el.muted = next;
+        setMuted(next);
+        if (!next) {
+          speaking = el;
+          window.dispatchEvent(new CustomEvent(SPEAK, { detail: el }));
+        } else if (speaking === el) {
+          speaking = null;
+        }
         el.play().catch(() => {});
       }}
     >
