@@ -23,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <Header locale={locale} t={t.nav} />
       <main className="flex-1">
-        <Hero t={t.hero} locale={locale} />
+        <Hero t={t.hero} />
         <Band words={t.band} />
         <Proof items={t.proof} />
         <Services t={t.services} />

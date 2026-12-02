@@ -349,20 +349,20 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .hero-ghost { border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; }
 .hero-ghost:hover { background: rgba(255, 255, 255, 0.08); }
 
-/* the screening wall */
-.wall { --fan: 0; position: relative; height: clamp(440px, 62vh, 640px); display: flex; align-items: center; justify-content: center; perspective: 1400px; }
-.wall-screen { position: absolute; margin: 0; aspect-ratio: 9 / 16; height: 86%; border-radius: 26px; overflow: hidden; background: #000; box-shadow: 0 50px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1); transition: transform 120ms linear; }
-.wall-screen img, .wall-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.wall-screen figcaption { position: absolute; inset-inline: 14px; bottom: 14px; display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(10px); font-size: 12px; color: rgba(255, 255, 255, 0.75); }
-.wall-screen figcaption b { font-size: 14px; color: #fff; }
-.wall-main { z-index: 3; height: 94%; box-shadow: 0 60px 140px -40px rgba(209, 254, 23, 0.35), 0 0 0 2px #D1FE17; }
-.wall-side { z-index: 2; opacity: 0.92; }
-.wall-a { transform: translateX(calc(-62% - var(--fan) * 18%)) rotateY(16deg) rotateZ(calc(-4deg - var(--fan) * 4deg)) scale(0.9); }
-.wall-b { transform: translateX(calc(62% + var(--fan) * 18%)) rotateY(-16deg) rotateZ(calc(4deg + var(--fan) * 4deg)) scale(0.9); }
+/* hero wall: three of our websites in browser windows, cascading */
+.wall { --fan: 0; position: relative; height: clamp(380px, 56vh, 560px); perspective: 1600px; }
+.wall-screen { position: absolute; left: 50%; top: 50%; width: 78%; display: block; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 50px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12); transition: transform 120ms linear; }
+.wall-screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.wall-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding-inline: 12px; background: #1c1e21; color: rgba(255, 255, 255, 0.55); font-size: 11px; direction: ltr; }
+.wall-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.wall-bar span { margin-inline-start: 10px; }
+.wall-main { z-index: 3; transform: translate(-50%, -50%); box-shadow: 0 60px 140px -40px rgba(209, 254, 23, 0.3), 0 0 0 2px #D1FE17; }
+.wall-side { z-index: 2; opacity: 0.85; }
+.wall-a { transform: translate(calc(-50% - 22% - var(--fan) * 10%), calc(-50% - 30% - var(--fan) * 8%)) rotate(calc(-3deg - var(--fan) * 2deg)) scale(0.82); }
+.wall-b { transform: translate(calc(-50% + 22% + var(--fan) * 10%), calc(-50% + 30% + var(--fan) * 8%)) rotate(calc(3deg + var(--fan) * 2deg)) scale(0.82); }
 @media (max-width: 1023px) {
-  .wall { height: 70svh; max-height: 620px; }
-  .wall-a { transform: translateX(-46%) rotateZ(-5deg) scale(0.78); }
-  .wall-b { transform: translateX(46%) rotateZ(5deg) scale(0.78); }
+  .wall { height: clamp(300px, 62vw, 460px); }
+  .wall-screen { width: 82%; }
 }
 
 /* lime band */
@@ -391,16 +391,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .svc-row.is-open .svc-body { grid-template-rows: 1fr; }
 .svc-row.is-open .svc-body > div { padding-bottom: 30px; }
 .svc-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 14px; color: var(--snow); }
-.svc-float { position: absolute; top: 0; left: 0; z-index: 5; width: 260px; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; pointer-events: none; opacity: 0; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7); transition: opacity 200ms ease; }
-.svc:hover .svc-float { opacity: 1; }
-.svc-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 250ms ease; }
-.svc-float img.is-on { opacity: 1; }
-.svc-mobile-img { display: none; }
-@media (max-width: 900px) {
-  .svc-float { display: none; }
-  .svc-mobile-img { display: block; margin-top: 18px; width: 100%; max-width: 420px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
-}
-
 /* closing promise */
 .bigcta { background: #0b0c0e; color: #fff; position: relative; overflow: hidden; }
 .bigcta::before { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(209, 254, 23, 0.25), transparent 70%); pointer-events: none; }
